@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>The Wedding of William &amp; Silmi — Java Serenity</title>
+  <meta name="description" content="Undangan Pernikahan Digital William & Silmi dalam balutan estetika Java Serenity. Minggu, 28 Februari 2027." />
+  <meta name="theme-color" content="#6E211F" />
+
+  <!-- Google Fonts: Java Serenity Serif + Script + Clean Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cover-locked">
+  <!-- Dekorasi Samping Khusus Desktop -->
+  <aside class="desktop-backdrop-left" aria-hidden="true">
+    <span class="desktop-kicker">The Wedding of</span>
+    <h2 class="desktop-brand">WILLIAM &amp; SILMI</h2>
+    <p class="desktop-sub">
+      Nuansa klasik <em>Java Serenity</em> — dirancang nyaman untuk layar ponsel Anda.
+    </p>
+    <button type="button" class="desktop-badge js-open-link-modal">Buat Link Nama Tamu</button>
+  </aside>
+
+  <aside class="desktop-backdrop-right" aria-hidden="true">
+    <span class="desktop-kicker">Save the Date</span>
+    <h2 class="desktop-brand">28 . 02 . 2027</h2>
+    <p class="desktop-sub">
+      Pendopo Agung Taman Sari &amp; Taman Joglo Ndalem Ngabean, Yogyakarta.
+    </p>
+  </aside>
+
+  <!-- Floating Petals Canvas -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       COVER / OPENING GATE (Tata Letak Sesuai Mockup HP Tengah)
+       ====================================================================== -->
+  <section id="coverGate" class="cover-gate kawung-bg" aria-label="Pembuka Undangan">
+    <!-- Botanical Canopy Swaying Left & Right -->
+    <img src="assets/images/tree-canopy.jpg" alt="" class="cover-tree left blend-multiply sway-tree-left" />
+    <img src="assets/images/tree-canopy.jpg" alt="" class="cover-tree right blend-multiply sway-tree-right" />
+
+    <!-- Subtle Joglo Watermark -->
+    <div class="cover-joglo-bg sway-joglo" aria-hidden="true">
+      <svg viewBox="0 0 420 220" class="joglo-svg" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#7c5d3f" opacity="0.55">
+          <!-- Palm silhouettes -->
+          <path d="M58 188 Q52 135 66 95 Q42 98 28 112 Q45 88 68 86 Q50 68 38 66 Q58 64 74 82 Q82 62 96 58 Q86 72 80 86 Q98 84 114 96 Q94 94 78 96 Q70 135 68 188 Z" fill="#6f7a62" opacity="0.6"/>
+          <path d="M358 188 Q364 138 350 96 Q374 99 388 113 Q371 89 348 87 Q366 69 378 67 Q358 65 342 83 Q334 63 320 59 Q330 73 336 87 Q318 85 302 97 Q322 95 338 97 Q346 138 348 188 Z" fill="#6f7a62" opacity="0.6"/>
+          <!-- Joglo Roof Upper -->
+          <path d="M168 58 Q210 34 252 58 L280 96 L140 96 Z" fill="#8b6244"/>
+          <rect x="167" y="54" width="86" height="5" rx="2" fill="#5e3e28"/>
+          <!-- Joglo Roof Main Sweeping -->
+          <path d="M138 96 L282 96 Q328 122 362 132 L58 132 Q92 122 138 96 Z" fill="#9c7250"/>
+          <path d="M68 130 L352 130 L358 138 L62 138 Z" fill="#5d3e28"/>
+          <!-- Pendopo Wooden Base & Pillars -->
+          <rect x="92" y="138" width="236" height="58" fill="#a88868" opacity="0.65"/>
+          <rect x="108" y="138" width="12" height="58" fill="#684933"/>
+          <rect x="148" y="138" width="10" height="58" fill="#684933"/>
+          <rect x="192" y="138" width="36" height="58" fill="#684933"/>
+          <rect x="262" y="138" width="10" height="58" fill="#684933"/>
+          <rect x="300" y="138" width="12" height="58" fill="#684933"/>
+          <rect x="82" y="192" width="256" height="10" rx="2" fill="#6d4f38"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Ornate Scalloped / Notched Javanese Arch Frame Card -->
+    <div class="cover-arch-card">
+      <svg class="arch-svg-frame" viewBox="0 0 320 490" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="creamArch" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fcf9f4" stop-opacity="0.96"/>
+            <stop offset="100%" stop-color="#f3eadc" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <!-- Outer Scalloped Silhouette -->
+        <path d="M160 12
+                 C215 12 252 38 264 68
+                 L296 68 L296 106
+                 Q312 120 306 142
+                 L306 348
+                 Q312 370 296 384
+                 L296 422 L264 422
+                 C252 452 215 478 160 478
+                 C105 478 68 452 56 422
+                 L24 422 L24 384
+                 Q8 370 14 348
+                 L14 142
+                 Q8 120 24 106
+                 L24 68 L56 68
+                 C68 38 105 12 160 12 Z"
+              fill="url(#creamArch)" stroke="#6e211f" stroke-width="2.2" />
+        <!-- Inner Thin Border -->
+        <path d="M160 22
+                 C209 22 243 45 256 76
+                 L286 76 L286 112
+                 Q300 124 295 144
+                 L295 346
+                 Q300 366 286 378
+                 L286 414 L256 414
+                 C243 445 209 468 160 468
+                 C111 468 77 445 64 414
+                 L34 414 L34 378
+                 Q20 366 25 346
+                 L25 144
+                 Q20 124 34 112
+                 L34 76 L64 76
+                 C77 45 111 22 160 22 Z"
+              fill="none" stroke="#a68247" stroke-width="1" stroke-opacity="0.85" />
+      </svg>
+
+      <p class="cover-kicker">The Wedding of</p>
+      <h1 class="cover-names">
+        WILLIAM
+        <span class="amp">&amp;</span>
+        SILMI
+      </h1>
+      <p id="coverDateText" class="cover-date">28 . 02 . 2027</p>
+
+      <div class="scroll-pill-icon" aria-hidden="true"><span></span></div>
+
+      <div class="cover-guest-box">
+        <p class="cover-guest-label">Kepada Yth. Bapak / Ibu / Saudara/i</p>
+        <p id="coverGuestName" class="cover-guest-name">Tamu Undangan</p>
+      </div>
+
+      <button type="button" id="openInvitationBtn" class="btn-open-invitation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
+        </svg>
+        Buka Undangan
+      </button>
+    </div>
+
+    <!-- Bottom Lush Floral Garden Bed -->
+    <img src="assets/images/floral-bed.jpg" alt="" class="cover-floral-bottom blend-multiply sway-floral-bed" />
+  </section>
+
+  <!-- ======================================================================
+       MAIN MOBILE-FIRST APP SHELL
+       ====================================================================== -->
+  <div class="app-shell">
+    <main class="invitation-main">
+
+      <!-- ================================================================
+           1. OPENING QUOTE & JOGLO (Tata Letak Sesuai Mockup HP Kiri)
+           ================================================================ -->
+      <section id="sectionQuote" class="section hero-quote-section kawung-bg">
+        <img src="assets/images/tree-canopy.jpg" alt="" class="hero-tree left blend-multiply sway-tree-left" />
+        <img src="assets/images/tree-canopy.jpg" alt="" class="hero-tree right blend-multiply sway-tree-right" />
+
+        <div class="hero-quote-body reveal">
+          <!-- Antique Gold Gunungan Wayang SVG (Swaying) -->
+          <div class="gunungan-wrap sway-gunungan js-wiggle-tap" title="Sentuh untuk goyang">
+            <svg class="gunungan-svg" viewBox="0 0 180 250" xmlns="http://www.w3.org/2000/svg" aria-label="Ornamen Gunungan Wayang">
+              <defs>
+                <linearGradient id="goldGunungan" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#c9a562"/>
+                  <stop offset="48%" stop-color="#a27b3c"/>
+                  <stop offset="100%" stop-color="#7c5a26"/>
+                </linearGradient>
+                <linearGradient id="goldHighlight" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f3e1b5"/>
+                  <stop offset="100%" stop-color="#b58d4a"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Leaf Silhouette -->
+              <path d="M90 8 C96 28 118 68 140 108 C164 150 166 196 146 218 C134 232 114 236 90 236 C66 236 46 232 34 218 C14 196 16 150 40 108 C62 68 84 28 90 8 Z"
+                    fill="url(#goldGunungan)" stroke="#6d4c1c" stroke-width="2" />
+              <!-- Inner Scalloped Cutwork -->
+              <path d="M90 26 C100 54 120 88 134 118 C150 154 150 188 134 206 C122 218 106 222 90 222 C74 222 58 218 46 206 C30 188 30 154 46 118 C60 88 80 54 90 26 Z"
+                    fill="#f4ede3" fill-opacity="0.22" stroke="url(#goldHighlight)" stroke-width="1.4" />
+              <!-- Tree of Life Trunk & Branches -->
+              <path d="M90 202 L90 52" stroke="#f7ebd0" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M90 168 Q62 152 50 128 M90 168 Q118 152 130 128" fill="none" stroke="#f7ebd0" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M90 140 Q64 122 58 98 M90 140 Q116 122 122 98" fill="none" stroke="#f7ebd0" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M90 112 Q70 96 68 78 M90 112 Q110 96 112 78" fill="none" stroke="#f7ebd0" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M90 84 Q78 72 78 60 M90 84 Q102 72 102 60" fill="none" stroke="#f7ebd0" stroke-width="1.2" stroke-linecap="round"/>
+              <!-- Foliage Dots & Lotus Medallions -->
+              <circle cx="90" cy="48" r="4.5" fill="#f7ebd0"/>
+              <circle cx="50" cy="128" r="4" fill="#f7ebd0"/>
+              <circle cx="130" cy="128" r="4" fill="#f7ebd0"/>
+              <circle cx="58" cy="98" r="3.5" fill="#f7ebd0"/>
+              <circle cx="122" cy="98" r="3.5" fill="#f7ebd0"/>
+              <circle cx="68" cy="78" r="3" fill="#f7ebd0"/>
+              <circle cx="112" cy="78" r="3" fill="#f7ebd0"/>
+              <!-- Decorative Gate (Candi/Pendopo) at Base -->
+              <path d="M62 222 L62 192 Q90 176 118 192 L118 222 Z" fill="#6d4c1c" fill-opacity="0.55" stroke="#f7ebd0" stroke-width="1.2"/>
+              <rect x="81" y="196" width="18" height="26" rx="2" fill="#f4ede3" fill-opacity="0.3" stroke="#f7ebd0" stroke-width="1"/>
+              <path d="M36 238 L144 238" stroke="#7c5a26" stroke-width="3" stroke-linecap="round"/>
+              <!-- Delicate Side Wings -->
+              <path d="M90 182 Q66 176 48 194 M90 182 Q114 176 132 194" fill="none" stroke="#f7ebd0" stroke-width="1.6"/>
+              <circle cx="42" cy="166" r="3" fill="#f3e1b5"/>
+              <circle cx="138" cy="166" r="3" fill="#f3e1b5"/>
+              <circle cx="90" cy="126" r="6" fill="#6e211f" stroke="#f7ebd0" stroke-width="1.4"/>
+            </svg>
+          </div>
+
+          <h2 id="heroInitials" class="hero-initials">W &amp; S</h2>
+
+          <p id="heroQuoteText" class="hero-quote-text"></p>
+          <p id="heroQuoteSource" class="hero-quote-source"></p>
+
+          <div class="hero-mini-date">
+            <span>28</span><span>•</span><span>FEBRUARI</span><span>•</span><span>2027</span>
+          </div>
+        </div>
+
+        <!-- Rumah Joglo Heritage Stage + Swaying Floral Garden Bed -->
+        <div class="hero-joglo-stage">
+          <div class="joglo-svg-wrap sway-joglo js-wiggle-tap" title="Sentuh Joglo">
+            <svg class="joglo-svg" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Rumah Joglo">
+              <defs>
+                <linearGradient id="roofTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8b6545"/>
+                  <stop offset="100%" stop-color="#69462d"/>
+                </linearGradient>
+                <linearGradient id="roofMain" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a27a57"/>
+                  <stop offset="100%" stop-color="#7c563a"/>
+                </linearGradient>
+                <linearGradient id="woodWall" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#b89876"/>
+                  <stop offset="100%" stop-color="#8a6c4e"/>
+                </linearGradient>
+              </defs>
+              <!-- Soft Watercolor Wash Backdrop -->
+              <ellipse cx="210" cy="175" rx="190" ry="42" fill="#e5d9c5" opacity="0.55"/>
+              <!-- Background Palms -->
+              <path d="M56 196 Q50 132 64 88 Q38 94 22 110 Q42 84 66 80 Q46 60 32 56 Q56 56 72 78 Q82 54 98 50 Q86 68 78 82 Q100 80 116 94 Q94 92 76 94 Q68 134 66 196 Z" fill="#6f7f60" opacity="0.55"/>
+              <path d="M362 196 Q368 132 354 88 Q380 94 396 110 Q376 84 352 80 Q372 60 386 56 Q362 56 346 78 Q336 54 320 50 Q332 68 340 82 Q318 80 302 94 Q324 92 342 94 Q350 134 352 196 Z" fill="#6f7f60" opacity="0.55"/>
+              <!-- Upper Tier Joglo Roof -->
+              <path d="M168 48 Q210 24 252 48 L286 92 L134 92 Z" fill="url(#roofTop)" stroke="#4f331f" stroke-width="1.2"/>
+              <!-- Roof tile lines -->
+              <g stroke="#543620" stroke-opacity="0.35" stroke-width="0.9">
+                <line x1="154" y1="68" x2="266" y2="68"/>
+                <line x1="144" y1="80" x2="276" y2="80"/>
+              </g>
+              <!-- Ridge finial -->
+              <rect x="166" y="42" width="88" height="6" rx="2" fill="#4f331f"/>
+              <path d="M166 45 L159 38 M254 45 L261 38" stroke="#4f331f" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Main Sweeping Roof -->
+              <path d="M132 92 L288 92 Q336 120 374 132 L46 132 Q84 120 132 92 Z" fill="url(#roofMain)" stroke="#4f331f" stroke-width="1.2"/>
+              <g stroke="#4f331f" stroke-opacity="0.28" stroke-width="1">
+                <line x1="104" y1="108" x2="316" y2="108"/>
+                <line x1="74" y1="120" x2="346" y2="120"/>
+              </g>
+              <!-- Fascia carved eave -->
+              <rect x="52" y="130" width="316" height="8" rx="1" fill="#5b3b24"/>
+              <path d="M58 138 Q64 143 70 138 Q76 143 82 138 Q88 143 94 138 Q100 143 106 138 Q112 143 118 138 Q124 143 130 138 Q136 143 142 138 Q148 143 154 138 Q160 143 166 138 Q172 143 178 138 Q184 143 190 138 Q196 143 202 138 Q208 143 214 138 Q220 143 226 138 Q232 143 238 138 Q244 143 250 138 Q256 143 262 138 Q268 143 274 138 Q280 143 286 138 Q292 143 298 138 Q304 143 310 138 Q316 143 322 138 Q328 143 334 138 Q340 143 346 138 Q352 143 358 138" fill="none" stroke="#5b3b24" stroke-width="1.2"/>
+              <!-- Gebyok Carved Wooden Walls -->
+              <rect x="86" y="138" width="248" height="60" fill="url(#woodWall)" stroke="#5b3b24" stroke-width="1"/>
+              <!-- Carved panels -->
+              <g fill="#735136" fill-opacity="0.35" stroke="#5b3b24" stroke-width="1">
+                <rect x="108" y="146" width="28" height="44" rx="2"/>
+                <rect x="144" y="146" width="28" height="44" rx="2"/>
+                <rect x="248" y="146" width="28" height="44" rx="2"/>
+                <rect x="284" y="146" width="28" height="44" rx="2"/>
+              </g>
+              <!-- Center Gebyok Doorway -->
+              <rect x="184" y="144" width="52" height="54" fill="#5e3e28" stroke="#c7a467" stroke-width="1.3"/>
+              <line x1="210" y1="144" x2="210" y2="198" stroke="#c7a467" stroke-width="1"/>
+              <circle cx="204" cy="173" r="1.8" fill="#e5c88b"/>
+              <circle cx="216" cy="173" r="1.8" fill="#e5c88b"/>
+              <!-- Pillars -->
+              <g fill="#573822">
+                <rect x="92" y="138" width="9" height="60"/>
+                <rect x="176" y="138" width="9" height="60"/>
+                <rect x="235" y="138" width="9" height="60"/>
+                <rect x="319" y="138" width="9" height="60"/>
+              </g>
+              <!-- Stone Foundation -->
+              <rect x="74" y="196" width="272" height="12" rx="2" fill="#6f533e"/>
+              <rect x="170" y="202" width="80" height="8" rx="1" fill="#8b6f58"/>
+            </svg>
+          </div>
+          <img src="assets/images/floral-bed.jpg" alt="" class="stage-floral-bed blend-multiply sway-floral-bed" />
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. PROFIL MEMPELAI — BRIDE & GROOM (Sesuai Mockup HP Kanan)
+           ================================================================ -->
+      <section id="sectionCouple" class="section couple-section">
+        <div class="couple-outer-bg" style="background-image:url('assets/images/tree-canopy.jpg');"></div>
+
+        <div class="double-maroon-panel reveal">
+          <span class="panel-corner-dot tl" aria-hidden="true"></span>
+          <span class="panel-corner-dot tr" aria-hidden="true"></span>
+          <span class="panel-corner-dot bl" aria-hidden="true"></span>
+          <span class="panel-corner-dot br" aria-hidden="true"></span>
+
+          <h2 class="couple-heading">BRIDE<br />&amp; GROOM</h2>
+          <p class="couple-salam">Assalamu'alaikum<br />Warahmatullahi Wabarakatuh</p>
+          <p class="couple-intro">
+            Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah semoga ridho-Mu tercurah mengiringi pernikahan kami:
+          </p>
+
+          <!-- Bride (Silmi) -->
+          <article class="person-card">
+            <div class="portrait-oval-wrap sway-oval js-wiggle-tap">
+              <div class="portrait-oval-outer">
+                <div class="portrait-oval-inner">
+                  <img id="bridePhoto" src="assets/images/bride-silmi.jpg" alt="Foto Mempelai Wanita Silmi" />
+                </div>
+              </div>
+              <img src="assets/images/floral-corner.jpg" alt="" class="portrait-floral-accent blend-multiply sway-floral-corner" />
+            </div>
+            <h3 id="brideNickname" class="person-nickname">SILMI</h3>
+            <p id="brideFullName" class="person-fullname">Silmi Rahmawati, S.Ds.</p>
+            <p id="brideParents" class="person-parents">Putri Pertama dari<br />Bapak Hendra Wijaya &amp; Ibu Siti Aminah</p>
+            <a id="brideIg" href="https://instagram.com/silmirahmawati" target="_blank" rel="noopener noreferrer" class="btn-ig">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              <span>@silmirahmawati</span>
+            </a>
+          </article>
+
+          <div class="couple-amp-divider" aria-hidden="true"><span>&amp;</span></div>
+
+          <!-- Groom (William) -->
+          <article class="person-card">
+            <div class="portrait-oval-wrap sway-oval js-wiggle-tap" style="animation-delay:-2.5s;">
+              <div class="portrait-oval-outer">
+                <div class="portrait-oval-inner">
+                  <img id="groomPhoto" src="assets/images/groom-william.jpg" alt="Foto Mempelai Pria William" />
+                </div>
+              </div>
+              <img src="assets/images/floral-corner.jpg" alt="" class="portrait-floral-accent left-side blend-multiply sway-floral-corner" style="animation-delay:-1.2s;" />
+            </div>
+            <h3 id="groomNickname" class="person-nickname">WILLIAM</h3>
+            <p id="groomFullName" class="person-fullname">William Pratama, S.Kom.</p>
+            <p id="groomParents" class="person-parents">Putra Kedua dari<br />Bapak Budi Santoso &amp; Ibu Dewi Lestari</p>
+            <a id="groomIg" href="https://instagram.com/williampratama" target="_blank" rel="noopener noreferrer" class="btn-ig">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+              <span>@williampratama</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3. LOVE STORY TIMELINE
+           ================================================================ -->
+      <section id="sectionStory" class="section story-section kawung-bg">
+        <div class="section-header reveal">
+          <p class="section-script">Kisah Perjalanan</p>
+          <h2 class="section-title">Love Story</h2>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div id="storyTimeline" class="story-timeline reveal"></div>
+      </section>
+
+      <!-- ================================================================
+           4. COUNTDOWN, JADWAL, PETA & KALENDER
+           ================================================================ -->
+      <section id="sectionEvent" class="section event-section">
+        <img src="assets/images/tree-canopy.jpg" alt="" class="event-section-tree left sway-tree-left" />
+        <img src="assets/images/tree-canopy.jpg" alt="" class="event-section-tree right sway-tree-right" />
+
+        <div class="section-header reveal">
+          <p class="section-script">Save the Date</p>
+          <h2 class="section-title">Jadwal Acara</h2>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="countdownBox" class="countdown-box reveal" aria-live="polite">
+          <div class="cd-item"><span id="cdDays" class="cd-num">00</span><span class="cd-label">Hari</span></div>
+          <div class="cd-item"><span id="cdHours" class="cd-num">00</span><span class="cd-label">Jam</span></div>
+          <div class="cd-item"><span id="cdMins" class="cd-num">00</span><span class="cd-label">Menit</span></div>
+          <div class="cd-item"><span id="cdSecs" class="cd-num">00</span><span class="cd-label">Detik</span></div>
+        </div>
+
+        <!-- Event Cards -->
+        <div id="eventCardsContainer" class="reveal"></div>
+
+        <!-- Dress Code -->
+        <div id="dresscodeStrip" class="dresscode-strip reveal"></div>
+
+        <!-- Interactive Map & Calendar Navigation -->
+        <div class="map-card reveal">
+          <div class="map-frame-wrap">
+            <iframe id="venueMapFrame" title="Peta Lokasi Pernikahan William & Silmi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="map-footer">
+            <a id="btnOpenMaps" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Buka Google Maps
+            </a>
+            <a id="btnDirections" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm">
+              Petunjuk Arah
+            </a>
+            <button type="button" id="btnDownloadICS" class="btn-gold btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Simpan Kalender (.ics)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5. GALERI FOTO & VIDEO
+           ================================================================ -->
+      <section id="sectionGallery" class="section gallery-section kawung-bg">
+        <div class="section-header reveal">
+          <p class="section-script">Momen Bahagia</p>
+          <h2 class="section-title">Galeri &amp; Video</h2>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+          <button type="button" id="swayHintBtn" class="sway-control-hint" title="Toggle efek goyang-goyang">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+            <span id="swayHintLabel">Efek Goyang: Aktif</span>
+          </button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+          <button type="button" class="filter-tab" data-filter="photo">Foto</button>
+          <button type="button" class="filter-tab" data-filter="video">Video</button>
+        </div>
+
+        <!-- Video Prewedding Feature Card -->
+        <div id="videoFeatureCard" class="video-feature-card reveal" role="button" tabindex="0" aria-label="Putar Video Prewedding William dan Silmi">
+          <img id="videoThumb" src="assets/images/prewedding-joglo.jpg" alt="Thumbnail Video Prewedding" class="video-feature-thumb" />
+          <div class="video-feature-overlay">
+            <div class="video-play-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <h3 id="videoCardTitle" class="video-feature-title">Film Kisah Kami — William &amp; Silmi</h3>
+            <p id="videoCardSub" class="video-feature-sub">Sebuah perjalanan menuju ikatan suci • 00:45</p>
+          </div>
+        </div>
+
+        <!-- Photo Grid -->
+        <div id="galleryGrid" class="gallery-grid reveal"></div>
+      </section>
+
+      <!-- ================================================================
+           6. RSVP ONLINE
+           ================================================================ -->
+      <section id="sectionRsvp" class="section rsvp-section">
+        <div class="section-header reveal">
+          <p class="section-script">Konfirmasi Kehadiran</p>
+          <h2 class="section-title">RSVP Online</h2>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <!-- Live Counters -->
+        <div class="rsvp-stats reveal">
+          <div class="stat-pill"><span id="statHadir" class="stat-num">0</span><span class="stat-label">Hadir</span></div>
+          <div class="stat-pill"><span id="statRagu" class="stat-num">0</span><span class="stat-label">Ragu</span></div>
+          <div class="stat-pill"><span id="statTidak" class="stat-num">0</span><span class="stat-label">Absen</span></div>
+          <div class="stat-pill"><span id="statKursi" class="stat-num">0</span><span class="stat-label">Kursi</span></div>
+        </div>
+
+        <form id="rsvpForm" class="ornate-form-card reveal">
+          <div class="form-group">
+            <label for="rsvpName" class="form-label">Nama Lengkap</label>
+            <input type="text" id="rsvpName" class="form-input" placeholder="Masukkan nama Anda" required />
+          </div>
+
+          <div class="form-group">
+            <label for="rsvpPhone" class="form-label">No. WhatsApp (opsional)</label>
+            <input type="tel" id="rsvpPhone" class="form-input" placeholder="Contoh: 0812xxxxxxxx" />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Apakah Anda akan hadir?</span>
+            <div class="rsvp-choice-row">
+              <label class="rsvp-radio">
+                <input type="radio" name="rsvpStatus" value="Hadir" checked />
+                <span>Ya, Hadir</span>
+              </label>
+              <label class="rsvp-radio">
+                <input type="radio" name="rsvpStatus" value="Masih Ragu" />
+                <span>Masih Ragu</span>
+              </label>
+              <label class="rsvp-radio">
+                <input type="radio" name="rsvpStatus" value="Tidak Hadir" />
+                <span>Tidak Bisa</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="rsvpSession" class="form-label">Pilihan Sesi</label>
+              <select id="rsvpSession" class="form-select">
+                <option value="Akad & Resepsi">Akad &amp; Resepsi</option>
+                <option value="Akad Nikah">Akad Nikah</option>
+                <option value="Resepsi Pernikahan">Resepsi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="rsvpGuests" class="form-label">Jumlah Tamu</label>
+              <select id="rsvpGuests" class="form-select">
+                <option value="1">1 Orang</option>
+                <option value="2" selected>2 Orang</option>
+                <option value="3">3 Orang</option>
+                <option value="4">4 Orang</option>
+                <option value="5">5 Orang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rsvpNote" class="form-label">Catatan / Pesan Singkat (opsional)</label>
+            <textarea id="rsvpNote" class="form-textarea" rows="2" placeholder="Mis. Butuh kursi anak atau akan datang sedikit siang..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary btn-block">Kirim Konfirmasi Kehadiran</button>
+
+          <div id="rsvpSuccess" class="rsvp-success-banner" role="status">
+            <strong>Terima kasih!</strong> Konfirmasi kehadiran Anda telah tersimpan.
+            <div class="mt-10">
+              <a id="rsvpWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold btn-sm">
+                Kirim Juga via WhatsApp
+              </a>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================================================================
+           7. BUKU TAMU DIGITAL (WISHES & DOA)
+           ================================================================ -->
+      <section id="sectionWishes" class="section wishes-section kawung-bg">
+        <div class="section-header reveal">
+          <p class="section-script">Untaian Doa</p>
+          <h2 class="section-title">Buku Tamu Digital</h2>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <form id="wishForm" class="ornate-form-card reveal">
+          <div class="form-group">
+            <label for="wishName" class="form-label">Nama Pengirim</label>
+            <input type="text" id="wishName" class="form-input" placeholder="Nama Anda atau keluarga" required />
+          </div>
+          <div class="form-group">
+            <label for="wishStatus" class="form-label">Kehadiran</label>
+            <select id="wishStatus" class="form-select">
+              <option value="Hadir">Hadir</option>
+              <option value="Doa Saja">Doa Saja</option>
+              <option value="Masih Ragu">Masih Ragu</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wishMessage" class="form-label">Ucapan &amp; Doa</label>
+            <textarea id="wishMessage" class="form-textarea" placeholder="Tuliskan doa dan harapan terbaik untuk William & Silmi..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary btn-block">Kirim Ucapan &amp; Doa</button>
+        </form>
+
+        <div class="wish-filter-row" role="tablist">
+          <button type="button" class="filter-tab active" data-wish-filter="all">Semua</button>
+          <button type="button" class="filter-tab" data-wish-filter="Hadir">Hadir</button>
+          <button type="button" class="filter-tab" data-wish-filter="Doa Saja">Doa Saja</button>
+        </div>
+
+        <div id="wishesList" class="wishes-list reveal"></div>
+      </section>
+
+      <!-- ================================================================
+           8. AMPLOP / KADO DIGITAL
+           ================================================================ -->
+      <section id="sectionGift" class="section gift-section">
+        <div class="section-header reveal">
+          <p class="section-script">Tanda Kasih</p>
+          <h2 class="section-title">Amplop Digital</h2>
+          <div class="section-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <p class="gift-intro reveal">
+          Doa restu Anda merupakan karunia terindah bagi kami. Namun jika Anda ingin memberikan tanda kasih, Anda dapat mengirimkannya secara digital melalui pilihan di bawah ini.
+        </p>
+
+        <button type="button" id="toggleGiftBtn" class="btn-primary reveal">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 1 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+          <span id="toggleGiftText">Buka Amplop / Kado Digital</span>
+        </button>
+
+        <div id="giftDrawer" class="gift-drawer">
+          <div id="bankCardsContainer"></div>
+
+          <!-- QRIS Digital -->
+          <div class="gift-subcard">
+            <h3 class="gift-subcard-title">QRIS Digital</h3>
+            <p class="gift-subcard-text">Ketuk kode QR untuk memperbesar dan memindai melalui e-wallet atau mobile banking Anda.</p>
+            <div id="qrisBox" class="qris-box" role="button" tabindex="0" aria-label="Perbesar QRIS"></div>
+            <p id="qrisMeta" class="gift-subcard-text" style="margin-bottom:0;font-weight:600;"></p>
+          </div>
+
+          <!-- Physical Gift Address -->
+          <div class="gift-subcard">
+            <h3 class="gift-subcard-title">Kirim Kado Fisik</h3>
+            <p id="physicalGiftText" class="gift-subcard-text"></p>
+            <button type="button" id="copyAddressBtn" class="btn-outline btn-sm">Salin Alamat Pengiriman</button>
+          </div>
+
+          <!-- Quick Gift Confirmation -->
+          <form id="giftConfirmForm" class="ornate-form-card text-center" style="text-align:left;">
+            <h3 class="gift-subcard-title text-center" style="margin-bottom:10px;">Konfirmasi Tanda Kasih</h3>
+            <div class="form-group">
+              <label for="giftSender" class="form-label">Nama Pengirim</label>
+              <input type="text" id="giftSender" class="form-input" placeholder="Nama Anda" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="giftMethod" class="form-label">Tujuan</label>
+                <select id="giftMethod" class="form-select">
+                  <option value="BCA - William">BCA — William</option>
+                  <option value="Mandiri - Silmi">Mandiri — Silmi</option>
+                  <option value="QRIS">QRIS</option>
+                  <option value="Kado Fisik">Kado Fisik</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="giftAmount" class="form-label">Nominal / Kado</label>
+                <input type="text" id="giftAmount" class="form-input" placeholder="Opsional" />
+              </div>
+            </div>
+            <button type="submit" class="btn-gold btn-block">Konfirmasi via WhatsApp</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           9. PENUTUP & FOOTER
+           ================================================================ -->
+      <section class="section closing-section kawung-bg">
+        <img src="assets/images/tree-canopy.jpg" alt="" class="hero-tree left blend-multiply sway-tree-left" />
+        <img src="assets/images/tree-canopy.jpg" alt="" class="hero-tree right blend-multiply sway-tree-right" />
+
+        <p class="closing-text reveal">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
+        </p>
+        <p class="closing-salam reveal">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <h2 class="closing-couple reveal">WILLIAM &amp; SILMI</h2>
+
+        <div class="closing-link-helper reveal">
+          <button type="button" class="btn-outline btn-sm js-open-link-modal">
+            Buat Link Undangan Nama Tamu
+          </button>
+        </div>
+
+        <div class="hero-joglo-stage" style="min-height:140px;margin-top:16px;">
+          <img src="assets/images/floral-bed.jpg" alt="" class="stage-floral-bed blend-multiply sway-floral-bed" />
+        </div>
+
+        <footer class="footer-credit">
+          <strong>Java Serenity</strong> • Undangan Pernikahan Digital William &amp; Silmi<br />
+          Dibuat dengan penuh kasih untuk hari bahagia • 2027
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING CONTROLS: TOMBOL GOYANG & VINYL MUSIK (Sesuai Mockup!)
+       ====================================================================== -->
+  <button type="button" id="swayToggleFab" class="sway-toggle-fab" title="Nyalakan / Matikan Efek Goyang" aria-label="Toggle efek goyang">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+  </button>
+
+  <button type="button" id="musicToggleBtn" class="vinyl-btn paused" title="Putar / Jeda Musik" aria-label="Kontrol musik latar"></button>
+
+  <!-- Sticky Mobile Bottom Navigation Dock -->
+  <nav class="bottom-dock" aria-label="Navigasi Undangan">
+    <a href="#sectionCouple" class="dock-item active" data-section="sectionCouple">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Mempelai</span>
+    </a>
+    <a href="#sectionEvent" class="dock-item" data-section="sectionEvent">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Acara</span>
+    </a>
+    <a href="#sectionGallery" class="dock-item" data-section="sectionGallery">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <span>Galeri</span>
+    </a>
+    <a href="#sectionRsvp" class="dock-item" data-section="sectionRsvp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>RSVP</span>
+    </a>
+    <a href="#sectionGift" class="dock-item" data-section="sectionGift">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/></svg>
+      <span>Hadiah</span>
+    </a>
+  </nav>
+
+  <!-- ======================================================================
+       MODALS: LIGHTBOX, VIDEO FILM PLAYER, QRIS, LINK TAMU GENERATOR
+       ====================================================================== -->
+  <!-- Photo Lightbox -->
+  <div id="lightboxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Tampilan Foto">
+    <button type="button" class="modal-close" data-close-modal="lightboxModal" aria-label="Tutup">&times;</button>
+    <div class="lightbox-box">
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+      <div class="lightbox-nav">
+        <button type="button" id="lightboxPrev" class="btn-gold btn-sm">‹ Sebelumnya</button>
+        <button type="button" id="lightboxNext" class="btn-gold btn-sm">Berikutnya ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Prewedding Modal -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Video Prewedding">
+    <button type="button" class="modal-close" data-close-modal="videoModal" aria-label="Tutup">&times;</button>
+    <div class="video-modal-box">
+      <div id="videoPlayerMount" class="film-stage"></div>
+      <div id="filmControlsBar" class="film-controls">
+        <button type="button" id="filmPlayToggle" class="btn-gold btn-sm">Jeda</button>
+        <div class="film-progress-track">
+          <div id="filmProgressFill" class="film-progress-fill"></div>
+        </div>
+        <span id="filmSlideCounter" style="font-size:0.72rem;color:#caa86a;">1 / 4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QRIS Zoom Modal -->
+  <div id="qrisModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="QRIS Digital">
+    <button type="button" class="modal-close" data-close-modal="qrisModal" aria-label="Tutup">&times;</button>
+    <div class="modal-card text-center">
+      <h3 class="modal-card-title">Pindai QRIS Digital</h3>
+      <div id="qrisZoomMount" style="width:230px;height:230px;margin:0 auto 12px;padding:12px;background:#fff;border:2px solid var(--maroon);border-radius:16px;"></div>
+      <p id="qrisZoomMeta" style="font-size:0.82rem;color:var(--ink-muted);margin:0;"></p>
+    </div>
+  </div>
+
+  <!-- Personalisasi Link Nama Tamu Modal -->
+  <div id="linkModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Buat Link Nama Tamu">
+    <button type="button" class="modal-close" data-close-modal="linkModal" aria-label="Tutup">&times;</button>
+    <div class="modal-card">
+      <h3 class="modal-card-title">Generator Link Nama Tamu</h3>
+      <p style="font-size:0.78rem;color:var(--ink-muted);text-align:center;margin:0 0 14px;">
+        Buat tautan undangan khusus dengan nama tamu agar otomatis tampil di sampul pembuka.
+      </p>
+      <div class="form-group">
+        <label for="genGuestInput" class="form-label">Nama Tamu Undangan</label>
+        <input type="text" id="genGuestInput" class="form-input" placeholder="Contoh: Budi Santoso & Keluarga" />
+      </div>
+      <div class="form-group">
+        <label for="genResultUrl" class="form-label">Tautan Personalisasi</label>
+        <input type="text" id="genResultUrl" class="form-input" readonly />
+      </div>
+      <div class="event-actions" style="flex-direction:column;">
+        <button type="button" id="genCopyBtn" class="btn-primary btn-block">Salin Tautan Undangan</button>
+        <a id="genWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold btn-block" style="text-align:center;">
+          Bagikan via WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional Custom MP3 Audio Element -->
+  <audio id="customAudio" preload="none" loop></audio>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
